@@ -18,7 +18,7 @@ Goals:
 * we want Internet conection via a wifi router;
 * but we don't want to depend on it, so the system must work even if we don't have an wifi router available;
 
-So, what we are going to do is to use one of the Raspberries as a client of the wifi router and the other one as an independent wireless access point. Assuming that the CAR laptop has only one wireless interface, it is obvious that it will not connect to two wifi networks at the same time, but the overall behavior of the system should be be independent of this. The overall diagram of such network is illustrated in the following image:
+So, what we are going to do is to use one of the Raspberries as a client of the wifi router and the other one as an independent wireless access point. Assuming that the CAR laptop has only one wireless interface, it is obvious that it will not connect to two wifi networks at the same time, but the overall behavior of the system should be independent of this. The overall diagram of such network is illustrated in the following image:
 
 ![CPWalker_Network "Network Diagram"](https://user-images.githubusercontent.com/34375347/73935505-f8119f00-48e0-11ea-83df-33a2823a4fa3.png "Network Diagram")
 
