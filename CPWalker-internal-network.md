@@ -1,6 +1,8 @@
 # CPWalker internal network
-author: Ricardo Mello
-date: 06/02/2020
+	author: Ricardo Mello
+	date: 06/02/2020
+	Contact: · ricardo.mello@ieee.org 
+		 · ricardocmello (Github)
 
 To leverage ROS's distributed computing capabilities, we must first define the internal network. To do so, we start by specifying each device in the network.
 
@@ -13,12 +15,12 @@ Device list:
 
 Goals:
 -------
-* we want a function ROS system encompassing all device (nodes). This means that everyone can see what the others are publishing;
+* we want a functional ROS system encompassing all devices (nodes). This basically means that everyone can see what the others are publishing;
 * we want to be able to `ssh` from any device to any device
-* we want Internet conection via a wifi router;
+* we want Internet connection via a wifi router;
 * but we don't want to depend on it, so the system must work even if we don't have an wifi router available;
 
-So, what we are going to do is to use one of the Raspberries as a client of the wifi router and the other one as an independent wireless access point. Assuming that the CAR laptop has only one wireless interface, it is obvious that it will not connect to two wifi networks at the same time, but the overall behavior of the system should be independent of this. The overall diagram of such network is illustrated in the following image:
+So, what we are going to do is to use one of the Raspberries as a client of the wifi router and the other one as an independent wireless access point. Assuming that the CAR laptop has only one wireless interface, it is obvious that it will not connect to two wifi networks at the same time, but the behavior of the system should be independent of this. The overall diagram of such network is illustrated in the following image:
 
 ![CPWalker_Network "Network Diagram"](https://user-images.githubusercontent.com/34375347/73935505-f8119f00-48e0-11ea-83df-33a2823a4fa3.png "Network Diagram")
 
@@ -29,7 +31,7 @@ As of now (06/02/2020), the internal network works properly and all of these goa
 ROS environment variables
 ------
 
-Check the official documentation for [environment variables](http://wiki.ros.org/ROS/EnvironmentVariables) and [network configuration](http://wiki.ros.org/ROS/NetworkSetup). First, you should look for a paper and write down hostnames and IPs for all devices. Then, go to the file `/etc/hosts` in each device and modify it accordingly. You'll basically want to define `ROS_MASTER_URI`, `ROS_HOSTNAME` and `ROS_IP` in all machines. Add those to the `.bashrc` file. You'll need to update this whenever you connect to another wifi network.
+Check the official documentation for [environment variables](http://wiki.ros.org/ROS/EnvironmentVariables) and [network configuration](http://wiki.ros.org/ROS/NetworkSetup). First, you should look for a paper and write down hostnames and IPs for all devices. Then, go to the file `/etc/hosts` in each device and modify it accordingly. You'll basically want to define `ROS_MASTER_URI`, `ROS_HOSTNAME` and `ROS_IP` in all machines. Add those to the `~/.bashrc` file. You'll need to update this whenever you connect to another wifi network.
 
 CAR network
 ----------
@@ -44,5 +46,5 @@ The network configuration is done at the `/etc/network/interfaces`, where we def
 PiWorker network
 -----------
 
-This one is a bit trick, but the basic idea remains. We define the use of each interface in the `/etc/network/interfaces` file and use the `/etc/rc.local` to add nat rules, to enable `ip_forwarding`, to add static routes, and, now, to define a nameserver to the `/etc/resolv.conf` file. As our wireless interface is an access point, we're using the `hostapd` and thus the `/etc/hostapd/hostapd.conf` should be configured in case you want to change the newtork' SSID name or its password. We must also edit the `etc/dnsmasq/dnsmasq.conf` to set the dhcp of our access point.
+This one is a bit tricky, but the basic idea remains. We define the use of each interface in the `/etc/network/interfaces` file and use the `/etc/rc.local` to add nat rules, to enable `ip_forwarding`, to add static routes, and, now, to define a nameserver to the `/etc/resolv.conf` file. As our wireless interface is an access point, we're using the `hostapd` and thus the `/etc/hostapd/hostapd.conf` should be configured in case you want to change the newtork's SSID name or its password. We must also edit the `/etc/dnsmasq/dnsmasq.conf` to set the dhcp of our access point.
 
