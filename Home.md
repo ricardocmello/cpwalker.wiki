@@ -1,5 +1,3 @@
 ### Hi, welcome to the _cpwalker_ wiki!
 
-If you just started working with the CPWalker, you might want to [read this first](https://github.com/ricardocmello/cpwalker/wiki/Practical-guide).
-
-Check out the side bar for more resources.
+This repo is deprecated. You should refer to [the new repo](https://github.com/ricardocmello/cpwalker-docs/wiki) containing the documentation.
